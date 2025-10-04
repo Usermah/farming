@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Thank You — Farm2Market{% endblock %}
+
+{% block content %}
+<section class="content-section" style="text-align:center;">
+  <h2>🎉 Thank You!</h2>
+  <p>Your order (#{{ order.id }}) has been placed successfully.</p>
+  <p>Total Paid: ₦{{ order.total_amount }}</p>
+  <a href="{% url 'home' %}" class="btn">Back to Store</a>
+</section>
+{% endblock %}

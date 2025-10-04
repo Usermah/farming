@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Your Cart — Farm2Market{% endblock %}
+
+{% block content %}
+<section class="content-section">
+  <h2>Your Cart</h2>
+  {% if items %}
+     <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; margin-top:20px; text-align:center;">
+        <thead>
+          <tr style="background:#f4f4f4;">
+            <th style="text-align:left; padding:12px 16px; width:35%;">Product</th>
+            <th style="text-align:center; padding:12px 16px; width:15%;">Quantity</th>
+            <th style="text-align:center; padding:12px 16px; width:20%;">Subtotal</th>
+            <th style="text-align:center; padding:12px 16px; width:30%;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr style="border-bottom:1px solid #eee;">
+            <td style="padding:12px 16px; text-align:left; vertical-align:middle;">
+              {{ item.product.name }}
+            </td>
+            <td style="padding:12px 16px; text-align:center; vertical-align:middle;">
+              {{ item.quantity }}
+            </td>
+            <td style="padding:12px 16px; text-align:center; vertical-align:middle;">
+              ₦{{ item.subtotal }}
+            </td>
+            <td style="padding:12px 16px; text-align:center; vertical-align:middle;">
+              <form method="post" action="{% url 'update_cart' item.product.id %}" style="display:inline-flex; gap:8px; justify-content:center;">
+                {% csrf_token %}
+                <button name="action" value="decrease" class="btn">-</button>
+                <button name="action" value="remove" class="btn">Remove</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div><br />
+    <p style="margin-top:15px;"><strong>Total: ₦{{ total }}</strong></p><br /><br />
+    <a href="{% url 'checkout' %}" class="btn">Proceed to Checkout</a>
+  {% else %}
+    <p>Your cart is empty.</p>
+  {% endif %}
+</section>
+{% endblock %}

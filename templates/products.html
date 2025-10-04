@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}All Products — Farm2Market{% endblock %}
+
+{% block content %}
+<section id="products" class="content-section">
+
+  <!-- ✅ SEARCH BAR (LEFT-ALIGNED) -->
+  <form method="get" action="" style="text-align:left; margin-bottom:20px;">
+    <input 
+      type="text" 
+      name="q" 
+      placeholder="Search products..." 
+      value="{{ request.GET.q }}" 
+      style="padding:8px; width:250px; border:1px solid #ccc; border-radius:4px;">
+    <button type="submit" style="padding:8px 15px; border:none; background:#28a745; color:#fff; border-radius:4px; cursor:pointer;">
+      Search
+    </button>
+  </form>
+
+  <h2>All Products</h2>
+  <div class="card-container">
+    {% for product in products %}
+      <div class="card">
+        <a href="{% url 'product_detail' product.id %}" style="text-decoration:none; color:inherit;">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:10px;">
+          {% else %}
+            <div style="width:100%; height:160px; background:#eee; border-radius:8px; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
+              <span>No image</span>
+            </div>
+          {% endif %}
+          <h3 style="font-size:1.1rem; margin-bottom:6px;">{{ product.name }}</h3>
+          <p style="margin-bottom:10px;"><strong>₦{{ product.price }}</strong></p>
+          <span class="btn" style="display:inline-block;">View Details</span>
+        </a>
+      </div>
+    {% empty %}
+      <p>No products available yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+
+
+

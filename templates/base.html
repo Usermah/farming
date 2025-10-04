@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Farm2Market{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body style="display:flex; flex-direction:column; min-height:100vh;">
+
+  <!-- Header -->
+<header>
+  <div class="logo">🌾 Farm2Market</div>
+  <nav id="nav-links">
+    <a href="{% url 'home' %}#home">Home</a>
+
+   {% if user.is_authenticated %}
+  <span style="margin-right:15px;">Hello, <i>{{ user.username|title }} </span></i>
+  <a href="{% url 'cart' %}">Cart</a>
+  <a href="{% url 'blog' %}">Blog</a>
+  <a href="{% url 'products_page' %}">Product</a>
+  
+  {% if request.session.show_tracking %}
+    <a href="{% url 'tracking' %}">Tracking</a>
+  {% endif %}
+
+  <a href="{% url 'logout' %}">Logout</a>
+{% else %}
+  <a href="{% url 'login' %}">Login</a>
+  <a href="{% url 'register' %}">Register</a>
+{% endif %}
+
+  </nav>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</header>
+
+
+  <!-- Main Content -->
+  <main style="flex:1;">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Farm2Market | All Rights Reserved</p>
+  </footer>
+
+  <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

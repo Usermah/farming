@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Farm2Market — Fresh from Farms{% endblock %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Fresh From Our Farms</h1>
+    <p>Thousands of Nigerians enjoy affordable, fresh produce delivered fast.</p>
+  </section>
+
+  <!-- Intro Text -->
+  <section class="content-section" style="text-align:center; max-width:800px; margin:40px auto;">
+    <p style="font-size:1.1rem; line-height:1.6;">
+      At Farm2Market, we connect local farmers with everyday buyers looking for fresh
+      products like maize, rice, yam, vegetables, and fruits. Our platform helps
+      reduce food waste, cuts out middlemen, and ensures fair prices for farmers
+      and customers alike.
+    </p>
+  </section>
+
+  
+
+  <!-- Product Preview Section -->
+  <section id="products" class="content-section">
+    <h2>Product Preview</h2>
+    <div class="card-container">
+      {% for product in products|slice:":3" %}
+        <div class="card" style="text-decoration:none; color:inherit;">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:100%; height:160px; object-fit:cover; border-radius:8px; margin-bottom:10px;">
+          {% else %}
+            <div style="width:100%; height:160px; background:#eee; border-radius:8px; margin-bottom:10px; display:flex; align-items:center; justify-content:center;">
+              <span>No image</span>
+            </div>
+          {% endif %}
+          {% comment %} <h3 style="font-size:1.1rem; margin-bottom:6px;">{{ product.name }}</h3>
+          <p style="margin-bottom:10px;"><strong>₦{{ product.price }}</strong></p> {% endcomment %}
+        </div>
+      {% empty %}
+        <p>No products yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Section 1: Why Choose Us -->
+  <section class="content-section" style="background:#f8f8f8; padding:40px 20px; margin-top:40px;">
+    <h2 style="text-align:center; margin-bottom:20px;">Why Choose Farm2Market?</h2>
+    <p style="max-width:800px; margin:0 auto; text-align:center; line-height:1.6;">
+      We make fresh food affordable and accessible by working directly with local farmers.
+      Every product is quality-checked, fairly priced, and delivered fast with no middleman fees.
+    </p>
+  </section>
+
+  <!-- Section 2: Our Mission -->
+  <section class="content-section" style="padding:40px 20px;">
+    <h2 style="text-align:center; margin-bottom:20px;">Our Mission</h2>
+    <p style="max-width:800px; margin:0 auto; text-align:center; line-height:1.6;">
+      Our goal is to empower rural farmers, reduce food waste, and supply communities
+      with healthy, farm-fresh produce. Every purchase supports farmers' livelihoods
+      and strengthens local agriculture.
+    </p>
+  </section>
+{% endblock %}

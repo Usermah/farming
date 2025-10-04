@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Order — {{ product.name }}{% endblock %}
+
+{% block content %}
+<section class="content-section">
+  <header><h1>{{ product.name }}</h1></header>
+
+  <div style="max-width:800px; margin:0 auto;">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:250px; border-radius:8px;">
+    {% endif %}
+    <p><strong>₦{{ product.price }}</strong> per unit</p>
+    <p>{{ product.description }}</p>
+
+    <h3>Place Your Order</h3>
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn">Pay Now</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

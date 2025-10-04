@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Payment — Farm2Market{% endblock %}
+
+{% block content %}
+<section class="content-section">
+  <h2>Confirm Payment</h2>
+  <p><strong>Total: ₦{{ total }}</strong></p>
+
+  <button class="btn" onclick="payWithPaystack()">Pay Now</button>
+
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script>
+    function payWithPaystack() {
+      const handler = PaystackPop.setup({
+        key: "{{ paystack_public_key }}",
+        email: "{{ email }}",
+        amount: {{ amount }}, // in kobo
+        currency: "NGN",
+        ref: "REF_" + Math.floor(Math.random() * 1000000000 + 1),
+        callback: function(response) {
+          window.location.href = "/payment/verify/" + response.reference + "/";
+        },
+        onClose: function() {
+          alert("Payment window closed.");
+        }
+      });
+      handler.openIframe();
+    }
+  </script>
+</section>
+{% endblock %}
